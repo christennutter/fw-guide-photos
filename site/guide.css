@@ -192,6 +192,8 @@ img[src$="gfcs-seniors.jpg"]{object-position:50% 85%}
 
 .cover .intro-note{padding:0 3rem}
 @media(max-width:700px){.cover .intro-note{padding:0 1rem}}
+/* Phones: four photos as one wide photo over a row of three */
+@media(max-width:700px){.nphotos.n4{grid-template-columns:repeat(3,1fr);gap:6px}.nphotos.n4 img:first-child{grid-column:1/-1;grid-row:auto;height:220px}.nphotos.n4 img{height:110px;min-height:0}.nphotos.n4 img:last-child{grid-column:auto}}
 .mapwrap{position:relative;width:100%;height:min(80vh,860px);min-height:460px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
 #map{position:absolute;inset:0;background:var(--land)}
 .leaflet-container{font:15px/1.4 "Source Serif 4",serif;background:var(--land)}
