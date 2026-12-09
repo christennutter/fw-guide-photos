@@ -194,6 +194,12 @@ img[src$="gfcs-seniors.jpg"]{object-position:50% 85%}
 @media(max-width:700px){.cover .intro-note{padding:0 1rem}}
 /* Phones: four photos as one wide photo over a row of three */
 @media(max-width:700px){.nphotos.n4{grid-template-columns:repeat(3,1fr);gap:6px}.nphotos.n4 img:first-child{grid-column:1/-1;grid-row:auto;height:220px}.nphotos.n4 img{height:110px;min-height:0}.nphotos.n4 img:last-child{grid-column:auto}}
+
+.pgroup{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .4rem}
+.nphotos.n3{grid-template-columns:2fr 1fr 1fr}
+@media(max-width:700px){.nphotos.n3{grid-template-columns:1fr 1fr}.nphotos.n3 img:first-child{grid-column:1/-1;height:220px}.nphotos.n3 img{height:130px;min-height:0}}
+
+.sig .name.script{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:800;text-transform:none;letter-spacing:0;font-size:1.6rem}
 .mapwrap{position:relative;width:100%;height:min(80vh,860px);min-height:460px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
 #map{position:absolute;inset:0;background:var(--land)}
 .leaflet-container{font:15px/1.4 "Source Serif 4",serif;background:var(--land)}

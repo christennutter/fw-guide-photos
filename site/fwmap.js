@@ -70,7 +70,7 @@ window.FWHome=function(el,card,root){
   const fitAll=()=>map.fitBounds(allB,{padding:[40,40]});
   document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.view;
     if(v==='all'){select(null);fitAll()}else if(v==='fw'){select(null);map.fitBounds(fwB,{padding:[30,30]})}
-    else if(v==='carroll'){select(null);map.fitBounds(L.featureGroup([layers.a8,layers.a10]).getBounds().pad(.15))}else select(v,true)}));
+    else if(v==='carroll'){select(null);map.fitBounds(L.featureGroup([layers.a8]).getBounds().pad(.15))}else select(v,true)}));
   function select(id,zoom){
     if(sel&&layers[sel])layers[sel].setStyle({...STY});sel=id;
     document.querySelectorAll('.apill[data-a]').forEach(p=>p.classList.toggle('on',p.dataset.a===id));
@@ -104,7 +104,7 @@ window.FWMini=function(el,id){
 /* SCHOOLS: neighborhoods shaded by high school, school pins */
 window.FWSchools=function(el){
   const map=base(el,{});
-  const shade={paschal:.42,ah:.22,nc:.55,aledo:.3,carroll:.3};
+  const shade={paschal:.42,ah:.22,nc:.55,aledo:.3,carroll:.3,wh:.18};
   D.areas.forEach(a=>{
     const lyr=L.geoJSON({type:'Feature',geometry:D.shapes[a.id]},{style:()=>({...STY,fillOpacity:shade[a.hs]})}).addTo(map);
     const s=D.areaSchools[a.id];
@@ -112,7 +112,7 @@ window.FWSchools=function(el){
     lyr.on('mouseover',()=>lyr.setStyle(HOV));lyr.on('mouseout',()=>lyr.setStyle({...STY,fillOpacity:shade[a.hs]}));
   });
   D.hsPins.forEach(c=>{const m=L.marker(ll(c[1]),{pane:'pills',icon:L.divIcon({className:'',html:'<a class="apill" href="#hs-'+c[2]+'">'+esc(c[0])+' HS</a>',iconSize:null})}).addTo(map)});
-  D.priv.forEach(c=>{if(c[0]==="All Saints'"){L.marker(ll(c[1]),{pane:'pills',icon:L.divIcon({className:'',html:'<a class="apill" style="position:relative;left:-40px;top:-30px" href="#private-all-saints-episcopal-school">All Saints\' Episcopal</a>',iconSize:null})}).addTo(map)}else sq(c[0],c[1],'priv',c[0]).addTo(map)});
+  D.priv.forEach(c=>{if(c[0]==="All Saints'"){L.marker(ll(c[1]),{pane:'pills',icon:L.divIcon({className:'',html:'<a class="apill" style="position:relative;left:-40px;top:-30px" href="#private-all-saints-episcopal-school">All Saints\' Episcopal</a>',iconSize:null})}).addTo(map)}else if(c[0]==='Fort Worth Country Day'){L.marker(ll(c[1]),{pane:'pills',icon:L.divIcon({className:'',html:'<a class="apill" style="position:relative;left:-60px;top:-30px" href="#private-fort-worth-country-day">Fort Worth Country Day</a>',iconSize:null})}).addTo(map)}else sq(c[0],c[1],'priv',c[0]).addTo(map)});
   map.fitBounds(L.featureGroup(D.areas.map(a=>L.geoJSON({type:'Feature',geometry:D.shapes[a.id]}))).getBounds(),{padding:[40,40]});
 };
 
