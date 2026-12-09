@@ -200,6 +200,8 @@ img[src$="gfcs-seniors.jpg"]{object-position:50% 85%}
 @media(max-width:700px){.nphotos.n3{grid-template-columns:1fr 1fr}.nphotos.n3 img:first-child{grid-column:1/-1;height:220px}.nphotos.n3 img{height:130px;min-height:0}}
 
 .sig .name.script{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:800;text-transform:none;letter-spacing:0;font-size:1.6rem}
+
+.cover-photo img[src$="cover-schools.jpg"]{object-position:50% 65%}
 .mapwrap{position:relative;width:100%;height:min(80vh,860px);min-height:460px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
 #map{position:absolute;inset:0;background:var(--land)}
 .leaflet-container{font:15px/1.4 "Source Serif 4",serif;background:var(--land)}
